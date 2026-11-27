@@ -1,22 +1,275 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sakhinkle</title>
+<title>Sakhinkle: Khinkali Tycoon</title>
+<meta name="description" content="Fold khinkali, serve guests and grow a tiny Georgian dukani into a legend. A free restaurant tycoon game for Android.">
+<meta name="theme-color" content="#8c2f39">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="canonical" href="https://sakhinkle.ironfield.site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sakhinkle: Khinkali Tycoon">
+<meta property="og:description" content="Fold khinkali, serve guests and grow a tiny Georgian dukani into a legend.">
+<meta property="og:url" content="https://sakhinkle.ironfield.site/">
+<meta property="og:image" content="https://sakhinkle.ironfield.site/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-body{margin:0;background:#fbf3e4;color:#3a2a20;font-family:system-ui,sans-serif;line-height:1.6}
-main{max-width:760px;margin:0 auto;padding:48px 16px}
-h1{color:#8c2f39}
-a{color:#8c2f39}
+@font-face{font-family:Fredoka;src:url(assets/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Georgian XB";src:url(assets/georgian-xb.woff2) format("woff2");font-weight:600 800;font-display:swap;unicode-range:U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F,U+20BE}
+:root{
+  --cream:#fff6e6;--paper:#fbead0;--ink:#4a1c24;--text:#4b3329;--muted:#7a5d4f;
+  --wine:#8c2f39;--wine-deep:#6e1f2a;--gold:#f2b632;--green:#3fa65b;--green-deep:#2c7d42;
+  --coral:#f0705a;--blue:#4f9bd9;--teal:#2f7d74;
+  --lip:6px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--text);font-family:Fredoka,"Georgian XB",system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-text-size-adjust:100%}
+html[data-lang=ka] body{font-family:system-ui,"Noto Sans Georgian",sans-serif}
+html[data-lang=ka] :is(h1,h2,h3,.pill,.btn,.brand,.num,figcaption,.tag){font-family:"Georgian XB",Fredoka,system-ui,sans-serif}
+html[data-lang=en] .ka,html[data-lang=ka] .en{display:none}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--wine)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{color:var(--ink);line-height:1.12;margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.2vw,3.6rem)}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);text-align:center}
+h3{font-size:1.3rem}
+p{margin:0}
+
+/* The game's "Toy Box" box: cream, dark outline, solid lip underneath. */
+.box{background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:0 var(--lip) 0 var(--ink)}
+
+header{position:sticky;top:0;z-index:5;background:var(--wine);border-bottom:4px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--cream);text-decoration:none;font-weight:700;font-size:1.25rem;margin-right:auto}
+.brand img{width:40px;height:40px;border-radius:10px;border:3px solid var(--ink)}
+.lang{display:flex;background:var(--wine-deep);border:3px solid var(--ink);border-radius:999px;padding:2px}
+.lang button{font:inherit;font-family:Fredoka,"Georgian XB",sans-serif;font-weight:700;font-size:.9rem;border:0;background:none;color:var(--cream);padding:6px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.lang button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.hero{background:var(--wine);background-image:radial-gradient(circle at 20% 0,#a63b46 0,transparent 55%);color:var(--cream);padding:44px 0 72px;border-bottom:4px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}
+.hero h1{color:#fff}
+.hero .ge{display:block;color:var(--gold);font-family:"Georgian XB",sans-serif;font-size:.5em;letter-spacing:.02em;margin-bottom:10px}
+.hero p.lead{font-size:1.25rem;margin:18px 0 26px;color:#ffe9d2;max-width:30ch}
+.hero .art{border-radius:28px;overflow:hidden;border:4px solid var(--ink);box-shadow:0 10px 0 var(--ink);transform:rotate(1.2deg);background:var(--ink)}
+.hero .art img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none;padding:13px 22px;border:4px solid var(--ink);border-radius:999px;box-shadow:0 var(--lip) 0 var(--ink)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.soon{background:var(--cream);color:var(--ink);cursor:default}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;color:#ffe9d2;border:3px solid rgba(255,246,230,.35);border-radius:999px;padding:8px 14px}
+
+section{padding:72px 0}
+p.sub{text-align:center;color:var(--muted);margin:10px auto 0;max-width:52ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.step{padding:26px 24px 28px;position:relative}
+.step .num{width:56px;height:56px;border-radius:16px;border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink);display:grid;place-items:center;color:#fff;font-weight:700;font-size:1.6rem;margin-bottom:18px}
+.step:nth-child(1) .num{background:var(--coral)}
+.step:nth-child(2) .num{background:var(--blue)}
+.step:nth-child(3) .num{background:var(--gold);color:var(--ink)}
+.step p{margin-top:8px;color:var(--text)}
+
+.shots{background:var(--paper);border-block:4px solid var(--ink)}
+.strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 20px 26px;margin:0 -20px;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+.strip figure{flex:0 0 min(78vw,560px);margin:0;scroll-snap-align:center}
+.strip a{display:block;border-radius:20px;overflow:hidden;border:4px solid var(--ink);box-shadow:0 var(--lip) 0 var(--ink);background:var(--ink)}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover}
+figcaption{margin-top:16px;text-align:center;font-weight:600;color:var(--ink)}
+.hint{text-align:center;color:var(--muted);font-size:.9rem}
+
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:40px;padding:0;list-style:none}
+.feats li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.feats img{width:36px;height:36px;flex:none;margin-top:1px}
+.feats b{color:var(--ink);display:block}
+.feats span.d{color:var(--muted);font-size:.95rem}
+
+.closing{text-align:center}
+.closing .card{padding:40px 24px 44px;background:var(--teal);color:#eafff7;border-radius:28px}
+.closing h2{color:#fff}
+.closing p{margin:12px auto 24px;max-width:46ch}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.tag{background:var(--cream);color:var(--ink);font-weight:600;font-size:.9rem;padding:6px 14px;border-radius:999px;border:3px solid var(--ink)}
+
+footer{background:var(--ink);color:#e9cfc0;padding:28px 0;font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+footer a{color:#fff}
+footer .sp{margin-right:auto}
+
+@media (max-width:860px){
+  .hero{padding:28px 0 56px}
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .hero .art{order:-1;transform:none}
+  .grid3,.feats{grid-template-columns:1fr}
+  section{padding:52px 0}
+  body{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="40" height="40"><span class="en">Sakhinkle</span><span class="ka">სახინკლე</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="ka" aria-pressed="false">ქარ</button>
+    </div>
+  </div>
+</header>
+
 <main>
-<h1>Sakhinkle · სახინკლე</h1>
-<p>A khinkali restaurant tycoon set in Georgia. Fold khinkali, serve guests and grow a tiny dukani in Khashuri.</p>
-<p>Coming to Google Play.</p>
-<p><a href="privacy/">Privacy policy</a></p>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="en"><span class="ge">სახინკლე</span>Grow a tiny dukani into a legend</h1>
+      <h1 class="ka"><span class="ge">Sakhinkle: Khinkali Tycoon</span>პატარა დუქანი ლეგენდად აქციე</h1>
+      <p class="lead en">Fold khinkali, serve your guests and build a Georgian restaurant, one room at a time.</p>
+      <p class="lead ka">მოახვიე ხინკალი, გაუმასპინძლდი სტუმრებს და ააშენე ქართული რესტორანი, ოთახი ოთახზე.</p>
+      <div class="cta">
+        <span class="btn soon" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L6.5 2.64A1 1 0 0 0 5 3.5z"/></svg>
+          <span class="en">Coming soon to Google Play</span><span class="ka">მალე Google Play-ზე</span>
+        </span>
+        <span class="pill"><span class="en">Free · Android · No account</span><span class="ka">უფასო · Android · ანგარიშის გარეშე</span></span>
+      </div>
+    </div>
+    <div class="art">
+      <picture>
+        <source media="(max-width:860px)" srcset="assets/hero-800.jpg">
+        <img src="assets/hero.jpg" width="1600" height="900" alt="A cook carries a tray of khinkali through a small Georgian dukani full of guests, with Bebia rolling dough behind the counter.">
+      </picture>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="en">One pot, two tables, one recipe</h2>
+    <h2 class="ka">ერთი ქვაბი, ორი მაგიდა, ერთი რეცეპტი</h2>
+    <p class="sub en">You inherit an old, nearly empty dukani in Khashuri. What it becomes is up to you.</p>
+    <p class="sub ka">ხაშურში ძველი, თითქმის ცარიელი დუქანი გერგო მემკვიდრეობით. რა გამოვა მისგან, შენზეა.</p>
+    <div class="grid3">
+      <div class="box step">
+        <div class="num">1</div>
+        <h3 class="en">Cook it yourself</h3><h3 class="ka">მოამზადე თავად</h3>
+        <p class="en">Fold the khinkali, boil them, carry the plates to the table and collect the lari.</p>
+        <p class="ka">მოახვიე ხინკალი, მოხარშე, მიუტანე სტუმრებს და ლარი თავად აკრიფე.</p>
+      </div>
+      <div class="box step">
+        <div class="num">2</div>
+        <h3 class="en">Hire a crew</h3><h3 class="ka">დაიქირავე გუნდი</h3>
+        <p class="en">Bebia cooks, waiters carry and a barman pours, so the dukani runs while you plan ahead.</p>
+        <p class="ka">ბებია ამზადებს, ოფიციანტებს მიაქვთ, ბარმენი ასხამს. დუქანი მუშაობს, შენ კი შემდეგ ნაბიჯს გეგმავ.</p>
+      </div>
+      <div class="box step">
+        <div class="num">3</div>
+        <h3 class="en">Build the next room</h3><h3 class="ka">ააშენე ახალი ოთახი</h3>
+        <p class="en">A kitchen, a bigger hall, a terrace, a yard with a mangal and a tone bakery.</p>
+        <p class="ka">სამზარეულო, დიდი დარბაზი, ტერასა, ეზო მაყლით და თონე.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shots">
+  <div class="wrap">
+    <h2 class="en">From the game</h2>
+    <h2 class="ka">თამაშიდან</h2>
+    <div class="strip" tabindex="0" aria-label="Screenshots">
+      <figure><a href="assets/shot-busy.jpg"><img src="assets/shot-busy.jpg" width="1280" height="720" loading="lazy" alt="A full hall with guests at every table and plates on the way."></a>
+        <figcaption><span class="en">A full hall on a good evening</span><span class="ka">სავსე დარბაზი კარგ საღამოს</span></figcaption></figure>
+      <figure><a href="assets/shot-early.jpg"><img src="assets/shot-early.jpg" width="1280" height="720" loading="lazy" alt="The first day: a small room with two standing tables."></a>
+        <figcaption><span class="en">Day one: two tables and a pot</span><span class="ka">პირველი დღე: ორი მაგიდა და ქვაბი</span></figcaption></figure>
+      <figure><a href="assets/shot-kitchen.jpg"><img src="assets/shot-kitchen.jpg" width="1280" height="720" loading="lazy" alt="The kitchen, the terrace with a parasol and the mangal in the yard."></a>
+        <figcaption><span class="en">Kitchen, terrace and mangal</span><span class="ka">სამზარეულო, ტერასა და მაყალი</span></figcaption></figure>
+      <figure><a href="assets/shot-overview.jpg"><img src="assets/shot-overview.jpg" width="1280" height="720" loading="lazy" alt="The whole restaurant seen from above with staff at work."></a>
+        <figcaption><span class="en">The whole dukani at work</span><span class="ka">მთელი დუქანი საქმეში</span></figcaption></figure>
+      <figure><a href="assets/shot-shop.jpg"><img src="assets/shot-shop.jpg" width="1280" height="720" loading="lazy" alt="The decorations shop: painting, churchkhela, kilim rug, clock, lamp, jug shelf, plant and qvevri."></a>
+        <figcaption><span class="en">Decorate it your way</span><span class="ka">მორთე შენი გემოვნებით</span></figcaption></figure>
+    </div>
+    <p class="hint en">Swipe for more</p><p class="hint ka">გადაფურცლე</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="en">What is on the menu</h2>
+    <h2 class="ka">რა არის მენიუში</h2>
+    <ul class="feats">
+      <li><img src="assets/khinkali.png" alt="" width="36" height="36"><div>
+        <b class="en">A real Georgian table</b><span class="d en">Khinkali, mtsvadi, khachapuri, beer and chacha.</span>
+        <b class="ka">ნამდვილი ქართული სუფრა</b><span class="d ka">ხინკალი, მწვადი, ხაჭაპური, ლუდი და ჭაჭა.</span></div></li>
+      <li><img src="assets/khinkali.png" alt="" width="36" height="36"><div>
+        <b class="en">Supra feasts and busy days</b><span class="d en">Tourist marshrutkas, birthdays and the odd troublemaker.</span>
+        <b class="ka">სუფრები და დატვირთული დღეები</b><span class="d ka">ტურისტების მარშრუტკა, დაბადების დღეები და ხანდახან მოჩხუბარი სტუმარი.</span></div></li>
+      <li><img src="assets/khinkali.png" alt="" width="36" height="36"><div>
+        <b class="en">Your dukani, your layout</b><span class="d en">Move the tables, hang a kilim, put a qvevri in the corner.</span>
+        <b class="ka">შენი დუქანი, შენი განლაგება</b><span class="d ka">გადაადგილე მაგიდები, დაკიდე ფარდაგი, კუთხეში ქვევრი დადგი.</span></div></li>
+      <li><img src="assets/khinkali.png" alt="" width="36" height="36"><div>
+        <b class="en">A street cat worth feeding</b><span class="d en">Look after it and the guests tip better.</span>
+        <b class="ka">ქუჩის კატა</b><span class="d ka">აჭამე და სტუმრები მეტ ჩაის დატოვებენ.</span></div></li>
+      <li><img src="assets/khinkali.png" alt="" width="36" height="36"><div>
+        <b class="en">Earnings while you are away</b><span class="d en">The crew keeps serving when the game is closed.</span>
+        <b class="ka">შემოსავალი, როცა არ თამაშობ</b><span class="d ka">გუნდი მუშაობს მაშინაც, როცა თამაში დახურულია.</span></div></li>
+      <li><img src="assets/khinkali.png" alt="" width="36" height="36"><div>
+        <b class="en">English and Georgian</b><span class="d en">Switch the language at any time in the settings.</span>
+        <b class="ka">ქართული და ინგლისური</b><span class="d ka">ენა ნებისმიერ დროს შეიცვლება პარამეტრებში.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="closing" style="padding-top:0">
+  <div class="wrap">
+    <div class="box card">
+      <h2 class="en">Free to play, nothing to buy</h2>
+      <h2 class="ka">უფასო, შესყიდვების გარეშე</h2>
+      <p class="en">Ads are optional: watch one when you want a boost, or never. No purchases and no account.</p>
+      <p class="ka">რეკლამა მხოლოდ სურვილისამებრ: უყურე, როცა ბონუსი გინდა, ან საერთოდ არ უყურო. შესყიდვები და ანგარიში არ არის.</p>
+      <span class="btn soon" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L6.5 2.64A1 1 0 0 0 5 3.5z"/></svg>
+        <span class="en">Coming soon to Google Play</span><span class="ka">მალე Google Play-ზე</span>
+      </span>
+      <div class="tags">
+        <span class="tag en">Now in closed testing</span><span class="tag ka">ახლა დახურულ ტესტირებაშია</span>
+        <span class="tag">Android</span>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span class="sp">© 2026 Demch</span>
+    <a href="privacy/"><span class="en">Privacy policy</span><span class="ka">კონფიდენციალურობა</span></a>
+    <a href="mailto:nikayroo@gmail.com"><span class="en">Contact</span><span class="ka">კონტაქტი</span></a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll('.lang button');
+  function set(lang, remember) {
+    root.dataset.lang = lang;
+    root.lang = lang;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === lang)); });
+    if (remember) { try { localStorage.setItem('lang', lang); } catch (e) {} }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var asked = new URLSearchParams(location.search).get('lang');
+  var first = asked || saved || ((navigator.language || '').toLowerCase().indexOf('ka') === 0 ? 'ka' : 'en');
+  set(first === 'ka' ? 'ka' : 'en', false);
+  buttons.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set, true); }); });
+})();
+</script>
 </body>
 </html>
